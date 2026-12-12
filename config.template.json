@@ -1,0 +1,59 @@
+{
+  "_readme": "Copy to <work>/config.json (or let `mqa.py intake` draft it) and fill every <...> from the input file and the live site. Field reference: references/config.md. Scoring thresholds come from rmt-qdp-engine's config.template.json unless a 'qdp' block is added here.",
+
+  "client": "<brand name>",
+  "domain": "<example.com>",
+  "state": "<full state name>",
+  "state_abbr": "<two-letter>",
+
+  "pages": [
+    {"name": "Homepage", "type": "home", "entity_forms": ["<head trade term, e.g. the business's main service word>"], "url": "/"},
+    {"name": "<Service page name>", "type": "service", "entity_forms": ["<main form>", "<abbreviation / alternate form>"], "url": "<path or full URL>"},
+    {"name": "<City page name>", "type": "location", "url": "<path or full URL, or empty if no page yet>"},
+    {"name": "<Industry page name>", "type": "industry", "url": ""}
+  ],
+  "synonyms": {"<different term, same meaning>": "<an entity form it means>"},
+
+  "main_location": {"name": "<top-of-hierarchy city>", "forms": ["<city>"]},
+  "locations": [{"name": "<area city, must equal its page name if it has one>", "forms": ["<city>"], "distance_mi": null}],
+  "industries": [{"name": "<industry, must equal its page name if it has one>", "forms": ["<singular>", "<plural>", "<alternate name>"]}],
+  "radius_mi": 25,
+  "ambiguous_towns": [],
+  "out_of_state_extra": [],
+
+  "term_templates": ["{e}", "{e} repair", "{e} service", "{e} services", "{e} installation", "{e} replacement",
+                     "{e} maintenance", "{e} company", "{e} companies", "{e} contractor", "{e} contractors",
+                     "emergency {e} repair", "24 hour {e} repair"],
+  "term_templates_area": ["{e}", "{e} repair", "{e} service", "{e} installation", "{e} replacement", "{e} company"],
+  "term_templates_industry": ["{e}", "{e} repair", "{e} service", "{e} installation", "{e} maintenance", "{e} contractor"],
+  "phrasings_main": {"term city": "{s} {c}", "city term": "{c} {s}", "term city st": "{s} {c} {st}",
+                     "term in city": "{s} in {c}", "city st term": "{c} {st} {s}"},
+  "phrasings_area": {"term city": "{s} {c}", "city term": "{c} {s}", "term city st": "{s} {c} {st}",
+                     "term in city": "{s} in {c}"},
+  "phrasings_industry": {"term for industry": "{s} for {i}", "industry term": "{i} {s}", "term industry": "{s} {i}",
+                         "term for industry city": "{s} for {i} {city}", "industry term city": "{i} {s} {city}"},
+  "lemmas": {"servicing": "service", "installer": "installation", "installers": "installation"},
+  "stopwords": ["in", "near", "me", "for", "the", "a", "of", "and"],
+  "exclude_rules": [],
+  "min_volume": 20,
+  "chunks": 4,
+  "qdp_scope": "expansion",
+
+  "serp_providers": ["serper", "dataforseo", "ahrefs"],
+  "directories": ["yelp", "angi", "angieslist", "homeadvisor", "thumbtack", "bbb", "yellowpages", "houzz", "porch",
+                  "nextdoor", "mapquest", "bing", "manta", "superpages", "expertise", "threebestrated", "bark",
+                  "networx", "buildzoom", "chamberofcommerce", "birdeye", "fixr", "homeguide", "taskrabbit"],
+  "directory_path_markers": ["/biz/", "/directory/", "/top-10-", "/best-"],
+  "social_domains": ["facebook", "instagram", "x", "twitter", "linkedin", "tiktok", "pinterest"],
+  "forum_domains": ["reddit", "quora"],
+  "video_domains": ["youtube", "vimeo"],
+  "spam_hosts": [".vercel.app", ".netlify.app", ".github.io", ".blogspot.", ".wixsite.com", ".weebly.com"],
+  "serp_ignore_words": [],
+
+  "inventory_skip_markers": ["/blog/", "/news/", "/tag/", "/category/", "/author/", "/page/", "/feed", "/wp-content/",
+                             "/product/", "/portfolio/", "/gallery/", "/careers/", "/jobs/"],
+
+  "content_start_marker": "<main",
+  "content_end_marker": "</main>",
+  "output_prefix": "money-qdp"
+}

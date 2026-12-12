@@ -1,0 +1,77 @@
+{
+  "name": "qdp-analyzer",
+  "version": "1.0.0",
+  "description": "Money-page keyword research for local service businesses: builds service + city and service + industry phrasings, pulls volume and CPC, groups versions into one context, audits existing pages and rules new city and industry pages BUILD / section / mention.",
+  "entry_point": "scripts/mqa.py",
+  "commands": {
+    "test": "python3 scripts/mqa.py test",
+    "intake": "python3 scripts/mqa.py intake <file> <work>",
+    "site-pages": "python3 scripts/mqa.py site-pages <work> [urls.csv]",
+    "variants": "python3 scripts/mqa.py variants <work>",
+    "verify": "python3 scripts/mqa.py verify <work>",
+    "groups": "python3 scripts/mqa.py groups <work>",
+    "serp-todo": "python3 scripts/mqa.py serp-todo <work>",
+    "merge-serp": "python3 scripts/mqa.py merge-serp <work>",
+    "build": "python3 scripts/mqa.py build <work>",
+    "roles": "python3 scripts/mqa.py roles <sheet.csv> <work>"
+  },
+  "files": {
+    "config_template": "config.template.json",
+    "references": [
+      "references/methodology.md",
+      "references/config.md",
+      "references/agent-prompts.md"
+    ],
+    "scripts": [
+      "scripts/mqa.py",
+      "scripts/mqa_core.py",
+      "scripts/mqa_build.py",
+      "scripts/mqa_fetch.py",
+      "scripts/mqa_intake.py"
+    ],
+    "tests": [
+      "tests/test_core.py",
+      "tests/test_build.py",
+      "tests/fixture_config.json"
+    ]
+  },
+  "dependencies": {
+    "python": ">=3.9",
+    "python_packages": ["openpyxl (only for .xlsx intake and the .xlsx output)"],
+    "external_skills": [
+      {
+        "name": "rmt-qdp-engine",
+        "path": "~/.claude/skills/rmt-qdp-engine",
+        "used_for": ["scripts/serp_score.py", "scripts/serp_fetch.py", "config.template.json (thresholds)"],
+        "required": true
+      }
+    ],
+    "tools": ["curl (live pages and sitemaps)", "Ahrefs MCP (volume, CPC, discovery)", "SERP provider: Serper, DataForSEO or Ahrefs"]
+  },
+  "environment": {
+    "api_keys": ["SERPER_API_KEY", "DATAFORSEO_LOGIN", "DATAFORSEO_PASSWORD", "AHREFS_API_KEY"],
+    "key_storage": "environment for one command, or ~/.claude/.env. Never in the work folder."
+  },
+  "verification": {
+    "status": "partial",
+    "test_core": {"tests": 26, "result": "pass"},
+    "test_build": {"tests": 2, "result": "not run", "reason": "requires rmt-qdp-engine (serp_score, serp_fetch) to be installed"},
+    "syntax_check": "all scripts and tests compile",
+    "not_reviewed_line_by_line": ["scripts/mqa_build.py", "scripts/mqa_core.py"],
+    "live_run": "not performed; no API keys or live site used"
+  },
+  "known_limits": [
+    "Result classes from SERPs are auto-labelled; Claude reviews BUILD and borderline groups.",
+    "One SERP snapshot per keyword from one location.",
+    "Ahrefs volume and CPC are US-wide; same-name towns elsewhere inflate volume.",
+    "Discovery seeds cap at 500 rows per call."
+  ],
+  "output": {
+    "keywords_csv": "<output_prefix>-keywords.csv",
+    "workbook": "<output_prefix>.xlsx",
+    "sheets": ["Money Page Keywords", "Page Decisions", "All Keywords Checked", "Method"]
+  },
+  "lineage": {
+    "replaces": "rmt-service-location-research (never installed)"
+  }
+}

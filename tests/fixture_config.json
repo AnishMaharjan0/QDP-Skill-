@@ -1,0 +1,172 @@
+{
+  "client": "Example Air Co",
+  "domain": "example-air.test",
+  "state": "Ohio",
+  "state_abbr": "oh",
+  "pages": [
+    {
+      "name": "Homepage",
+      "type": "home",
+      "entity_forms": [
+        "hvac"
+      ],
+      "url": "/"
+    },
+    {
+      "name": "Air Conditioning",
+      "type": "service",
+      "entity_forms": [
+        "air conditioning",
+        "ac"
+      ],
+      "url": "/air-conditioning/"
+    },
+    {
+      "name": "Seasonal Tune Up",
+      "type": "service",
+      "entity_forms": [
+        "spring tune up"
+      ],
+      "url": "/tune-up/"
+    },
+    {
+      "name": "Heat Pump",
+      "type": "service",
+      "entity_forms": [
+        "heat pump"
+      ],
+      "url": "/heat-pump/"
+    },
+    {
+      "name": "Mini Split",
+      "type": "service",
+      "entity_forms": [
+        "ductless mini split",
+        "mini split"
+      ],
+      "url": "/mini-split/"
+    },
+    {
+      "name": "Spring",
+      "type": "location",
+      "url": "https://example-air.test/areas/spring/"
+    },
+    {
+      "name": "Restaurants",
+      "type": "industry",
+      "url": ""
+    }
+  ],
+  "synonyms": {
+    "heating and cooling": "hvac"
+  },
+  "main_location": {
+    "name": "Lakeview",
+    "forms": [
+      "lakeview"
+    ]
+  },
+  "locations": [
+    {
+      "name": "Spring",
+      "forms": [
+        "spring"
+      ],
+      "distance_mi": 9
+    },
+    {
+      "name": "North Lakeview",
+      "forms": [
+        "north lakeview"
+      ],
+      "distance_mi": 4
+    }
+  ],
+  "industries": [
+    {
+      "name": "Restaurants",
+      "forms": [
+        "restaurant",
+        "restaurants"
+      ]
+    }
+  ],
+  "ambiguous_towns": [
+    "Spring"
+  ],
+  "term_templates": [
+    "{e}",
+    "{e} repair",
+    "{e} company"
+  ],
+  "phrasings_main": {
+    "term city": "{s} {c}",
+    "city term": "{c} {s}",
+    "term city st": "{s} {c} {st}"
+  },
+  "phrasings_area": {
+    "term city": "{s} {c}"
+  },
+  "phrasings_industry": {
+    "term for industry": "{s} for {i}",
+    "industry term city": "{i} {s} {city}"
+  },
+  "lemmas": {
+    "servicing": "service",
+    "installer": "installation"
+  },
+  "stopwords": [
+    "in",
+    "near",
+    "me",
+    "for",
+    "the",
+    "a",
+    "of",
+    "and"
+  ],
+  "exclude_rules": [
+    [
+      "\\bjobs?\\b|salary",
+      "job search"
+    ]
+  ],
+  "min_volume": 20,
+  "chunks": 2,
+  "qdp_scope": "expansion",
+  "serp_providers": [
+    "serper",
+    "dataforseo",
+    "ahrefs"
+  ],
+  "directories": [
+    "yelp",
+    "bing",
+    "angi"
+  ],
+  "directory_path_markers": [
+    "/biz/"
+  ],
+  "social_domains": [
+    "facebook",
+    "x"
+  ],
+  "forum_domains": [
+    "reddit"
+  ],
+  "video_domains": [
+    "youtube"
+  ],
+  "spam_hosts": [
+    ".vercel.app"
+  ],
+  "serp_ignore_words": [],
+  "content_start_marker": "<main",
+  "content_end_marker": "</main>",
+  "output_prefix": "money-qdp",
+  "inventory_skip_markers": [
+    "/blog/",
+    "/tag/",
+    "/category/"
+  ]
+}
